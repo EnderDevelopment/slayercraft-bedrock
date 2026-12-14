@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Demon Slayer: Nichirin Chronicles",
+    "description": "Demon Slayer themed add-on with demons, slayer NPCs, Kasugai crows, Nichirin blades and breathing-style abilities",
+    "uuid": "uuid-placeholder",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 40]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "uuid-placeholder",
+      "version": [1, 0, 0]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "version": "1.0.0",
+      "dependencies": [
+        { "module_name": "@minecraft/server", "version": "2.9.0" }
+      ]
+    }
+  ],
+  "dependencies": [
+    { "uuid": "uuid-placeholder", "version": [1, 0, 0] }
+  ]
+}

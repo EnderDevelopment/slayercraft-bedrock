@@ -1,0 +1,40 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "nichirin:upper_moon",
+      "is_spawnable": true,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["demon", "upper_moon", "boss", "monster", "mob"] },
+      "minecraft:health": { "value": 200, "max": 200 },
+      "minecraft:movement": { "value": 0.34 },
+      "minecraft:collision_box": { "width": 0.8, "height": 2.2 },
+      "minecraft:navigation.walk": {},
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:nameable": {},
+      "minecraft:physics": {},
+      "minecraft:pushable": { "is_pushable": true },
+      "minecraft:attack": { "damage": 14 },
+      "minecraft:health.regen": { "value": 2, "delay": 4 },
+      "minecraft:behavior.melee_box_attack": {
+        "priority": 2,
+        "attack_interval": 0.8,
+        "reach_multiplier": 1.8
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": true,
+        "entity_types": [
+          { "filters": { "test": "is_family", "subject": "other", "value": "player" }, "max_dist": 32 },
+          { "filters": { "test": "is_family", "subject": "other", "value": "slayer" }, "max_dist": 32 }
+        ]
+      },
+      "minecraft:behavior.hurt_by_target": { "priority": 1 },
+      "minecraft:behavior.random_stroll": { "priority": 6 },
+      "minecraft:behavior.look_at_player": { "priority": 7, "look_distance": 12 }
+    }
+  }
+}

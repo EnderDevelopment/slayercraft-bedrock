@@ -1,0 +1,41 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "nichirin:muzan",
+      "is_spawnable": true,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["demon", "boss", "muzan", "monster", "mob"] },
+      "minecraft:health": { "value": 400, "max": 400 },
+      "minecraft:movement": { "value": 0.4 },
+      "minecraft:collision_box": { "width": 0.7, "height": 2.0 },
+      "minecraft:navigation.walk": {},
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:nameable": {},
+      "minecraft:physics": {},
+      "minecraft:pushable": { "is_pushable": true },
+      "minecraft:attack": { "damage": 20 },
+      "minecraft:health.regen": { "value": 5, "delay": 3 },
+      "minecraft:knockback_resistance": { "value": 1.0 },
+      "minecraft:behavior.melee_box_attack": {
+        "priority": 2,
+        "attack_interval": 0.5,
+        "reach_multiplier": 2.0
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": true,
+        "entity_types": [
+          { "filters": { "test": "is_family", "subject": "other", "value": "player" }, "max_dist": 48 },
+          { "filters": { "test": "is_family", "subject": "other", "value": "slayer" }, "max_dist": 48 }
+        ]
+      },
+      "minecraft:behavior.hurt_by_target": { "priority": 1 },
+      "minecraft:behavior.random_stroll": { "priority": 6 },
+      "minecraft:behavior.look_at_player": { "priority": 7, "look_distance": 16 }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:spawn_rules": {
+    "description": {
+      "identifier": "nichirin:upper_moon",
+      "population_control": "monster"
+    },
+    "conditions": [
+      {
+        "minecraft:spawns_on_surface": {},
+        "minecraft:brightness_filter": { "min": 0, "max": 7, "adjust_for_weather": true },
+        "minecraft:difficulty_filter": { "min": "hard", "max": "hard" },
+        "minecraft:weight": { "default": 2 },
+        "minecraft:herd": { "min_size": 1, "max_size": 1 },
+        "minecraft:biome_filter": {
+          "test": "has_biome_tag",
+          "subject": "self",
+          "value": "overworld"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "nichirin:demon",
+      "is_spawnable": true,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["demon", "monster", "mob"] },
+      "minecraft:health": { "value": 40, "max": 40 },
+      "minecraft:movement": { "value": 0.3 },
+      "minecraft:collision_box": { "width": 0.7, "height": 2.0 },
+      "minecraft:navigation.walk": { "can_path_over_water": false },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:nameable": {},
+      "minecraft:physics": {},
+      "minecraft:pushable": { "is_pushable": true },
+      "minecraft:attack": { "damage": 6 },
+      "minecraft:behavior.melee_box_attack": { "priority": 2, "attack_interval": 1.2 },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": true,
+        "entity_types": [
+          { "filters": { "test": "is_family", "subject": "other", "value": "player" }, "max_dist": 20 },
+          { "filters": { "test": "is_family", "subject": "other", "value": "slayer" }, "max_dist": 24 }
+        ]
+      },
+      "minecraft:behavior.hurt_by_target": { "priority": 1 },
+      "minecraft:behavior.random_stroll": { "priority": 6 },
+      "minecraft:behavior.look_at_player": { "priority": 7, "look_distance": 10 },
+      "minecraft:despawn": { "despawn_from_distance": {} }
+    },
+    "component_groups": {
+      "nichirin:sunlight_death": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "events": {
+      "nichirin:burn_in_sun": {
+        "add": { "component_groups": ["nichirin:sunlight_death"] }
+      }
+    }
+  }
+}
